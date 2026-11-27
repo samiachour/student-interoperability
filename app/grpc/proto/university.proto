@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package university;
+
+message Empty {}
+message DeleteResponse { bool success = 1; }
+message Student {
+  int32 id = 1;
+  string matricule = 2;
+  string nom = 3;
+  string prenom = 4;
+  string email = 5;
+  string date_naissance = 6;
+  string classe = 7;
+}
+message StudentList { repeated Student students = 1; }
+message GetStudentRequest { int32 student_id = 1; }
+message ListStudentsRequest { string search = 1; }
+message CreateStudentRequest {
+  string matricule = 1;
+  string nom = 2;
+  string prenom = 3;
+  string email = 4;
+  string date_naissance = 5;
+  string classe = 6;
+}
+message UpdateStudentRequest {
+  int32 student_id = 1;
+  string matricule = 2;
+  string nom = 3;
+  string prenom = 4;
+  string email = 5;
+  string date_naissance = 6;
+  string classe = 7;
+}
+message DeleteStudentRequest { int32 student_id = 1; }
+
+message Subject {
+  int32 id = 1;
+  string code = 2;
+  string nom = 3;
+  string description = 4;
+  float coefficient = 5;
+  int32 credits = 6;
+}
+message SubjectList { repeated Subject subjects = 1; }
+message GetSubjectRequest { int32 subject_id = 1; }
+message EmptySubjectsRequest {}
+message CreateSubjectRequest { string code = 1; string nom = 2; string description = 3; float coefficient = 4; int32 credits = 5; }
+message UpdateSubjectRequest { int32 subject_id = 1; string code = 2; string nom = 3; string description = 4; float coefficient = 5; int32 credits = 6; }
+message DeleteSubjectRequest { int32 subject_id = 1; }
+
+message Grade {
+  int32 id = 1;
+  int32 etudiant_id = 2;
+  int32 matiere_id = 3;
+  float note = 4;
+  string session = 5;
+  string annee_universitaire = 6;
+}
+message GradeList { repeated Grade grades = 1; }
+message GetGradeRequest { int32 grade_id = 1; }
+message CreateGradeRequest { int32 etudiant_id = 1; int32 matiere_id = 2; float note = 3; string session = 4; string annee_universitaire = 5; }
+message UpdateGradeRequest { int32 grade_id = 1; float note = 2; string session = 3; string annee_universitaire = 4; }
+message DeleteGradeRequest { int32 grade_id = 1; }
+message StudentGradesRequest { int32 student_id = 1; }
+
+message StudentResult {
+  Student student = 1;
+  float average = 2;
+  float weighted_average = 3;
+  int32 credits = 4;
+  repeated Subject validated_subjects = 5;
+  bool validated = 6;
+}
+message StudentResultRequest { int32 student_id = 1; }
+
+service StudentService {
+  rpc GetStudent(GetStudentRequest) returns (Student);
+  rpc ListStudents(ListStudentsRequest) returns (StudentList);
+  rpc CreateStudent(CreateStudentRequest) returns (Student);
+  rpc UpdateStudent(UpdateStudentRequest) returns (Student);
+  rpc DeleteStudent(DeleteStudentRequest) returns (DeleteResponse);
+}
+service SubjectService {
+  rpc GetSubject(GetSubjectRequest) returns (Subject);
+  rpc ListSubjects(EmptySubjectsRequest) returns (SubjectList);
+  rpc CreateSubject(CreateSubjectRequest) returns (Subject);
+  rpc UpdateSubject(UpdateSubjectRequest) returns (Subject);
+  rpc DeleteSubject(DeleteSubjectRequest) returns (DeleteResponse);
+}
+service GradeService {
+  rpc GetGrades(StudentGradesRequest) returns (GradeList);
+  rpc CreateGrade(CreateGradeRequest) returns (Grade);
+  rpc UpdateGrade(UpdateGradeRequest) returns (Grade);
+  rpc DeleteGrade(DeleteGradeRequest) returns (DeleteResponse);
+}
+service ResultService {
+  rpc GetStudentResult(StudentResultRequest) returns (StudentResult);
+}

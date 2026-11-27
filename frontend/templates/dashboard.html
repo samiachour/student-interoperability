@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="row g-3 my-2">
+  <div class="col-md-3"><div class="card p-3"><h6>Étudiants</h6><h2>{{ students }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Matières</h6><h2>{{ subjects }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Notes</h6><h2>{{ grades }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Moyenne générale</h6><h2>{{ average or '-' }}</h2></div></div>
+</div>
+<h3 class="mt-4">Derniers étudiants</h3>
+<table class="table"><thead><tr><th>Matricule</th><th>Nom</th><th>Classe</th></tr></thead>
+<tbody>{% for s in latest_students %}<tr><td>{{ s.matricule }}</td><td>{{ s.nom }} {{ s.prenom }}</td><td>{{ s.classe }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

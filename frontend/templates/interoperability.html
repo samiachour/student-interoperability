@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Interopérabilité{% endblock %}
+{% block content %}
+<h1>Comparer REST, gRPC et GraphQL</h1>
+<div class="architecture text-center my-4"><strong>Client</strong><div>↓</div><span class="badge bg-danger">REST</span> <span class="badge bg-success">gRPC</span> <span class="badge bg-info">GraphQL</span><div>↓</div><strong>Couche métier</strong><div>↓</div><strong>SQLite</strong></div>
+<select id="operation" class="form-select mb-3">
+  <option value="list">Liste des étudiants</option><option value="get">Consulter un étudiant</option>
+  <option value="average">Calculer la moyenne</option><option value="result">Consulter le résultat</option>
+</select>
+<button class="btn btn-primary" onclick="showExamples()">Afficher les exemples</button>
+<div class="row mt-3" id="comparison"></div>
+<hr><h3>Benchmark approximatif</h3>
+<button class="btn btn-secondary" onclick="runBenchmark()">Lancer 20 requêtes REST</button>
+<pre id="benchmark-output"></pre><small>Les résultats dépendent de l'environnement et ne constituent pas un benchmark scientifique.</small>
+{% endblock %}
